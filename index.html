@@ -428,7 +428,7 @@
           <span class="card-id">Campaign 08</span>
           <span class="status-pill status-scheduled">Scheduled</span>
         </div>
-        <h3>The Gas Meter, the Reading and the Valve</h3>
+        <h3>Gas Meter Readings and Valve Commands</h3>
         <p class="focus">Gas pulse metering and relay control</p>
         <p class="send-date">Scheduled 17 Dec 2026, 10:00 AM GST (UTC+4)</p>
 
@@ -446,10 +446,10 @@
             </div>
         </div>
         <div class="actions">
-          <a class="button primary" href="https://cme-brevo-editorial-review.vercel.app/08_campaign_8_gas_shutoff_path/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
-          <a class="button secondary" href="https://cme-brevo-editorial-review.vercel.app/08_campaign_8_gas_shutoff_path/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
           <button class="button secondary" type="button" data-modal="08_campaign_8_gas_shutoff_path">Notes</button>
-          <a class="button secondary" href="https://cme-brevo-editorial-review.vercel.app/08_campaign_8_gas_shutoff_path/?theme=light" target="_blank" rel="noreferrer">Public link</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Public link</a>
         </div>
       </article>
       <article class="campaign-card">
@@ -457,7 +457,7 @@
           <span class="card-id">Campaign 16</span>
           <span class="status-pill status-scheduled">Scheduled</span>
         </div>
-        <h3>When a Gateway Fails, Who Owns the Gap?</h3>
+        <h3>The Data Gap After a Gateway Reconnects</h3>
         <p class="focus">Building connectivity</p>
         <p class="send-date">Scheduled 5 Jan 2027, 10:00 AM GST (UTC+4)</p>
         <div class="metrics" style="--metric-count: 2">
@@ -471,10 +471,10 @@
             </div>
         </div>
         <div class="actions">
-          <a class="button primary" href="https://cme-brevo-editorial-review.vercel.app/16_campaign_16_gateway_outage/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
-          <a class="button secondary" href="https://cme-brevo-editorial-review.vercel.app/16_campaign_16_gateway_outage/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
           <button class="button secondary" type="button" data-modal="16_campaign_16_gateway_outage">Notes</button>
-          <a class="button secondary" href="https://cme-brevo-editorial-review.vercel.app/16_campaign_16_gateway_outage/?theme=light" target="_blank" rel="noreferrer">Public link</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=light" target="_blank" rel="noreferrer">Public link</a>
         </div>
       </article>
     </div>
@@ -1107,18 +1107,24 @@
     "sentOn": null,
     "audience": "Facilities, utility operations, metering and integration teams",
     "focus": "Product launch for metering retrofits",
-    "reviewNote": "Bring up to four compatible meters into a remote reading system without replacing them. Choose one network variant.",
+    "reviewNote": "Check the meter output and network before choosing a Techknave P4 model. The email links to a shareable selection guide.",
     "previewUrl": "https://cme-techknave-p4.vercel.app/",
     "metrics": [
-      ["Product", "Techknave Pulse Module P4"],
-      ["Variants", "Wired M-Bus, wireless M-Bus or LoRaWAN"]
+      [
+        "Product",
+        "Techknave Pulse Module P4"
+      ],
+      [
+        "Variants",
+        "Wired M-Bus, wireless M-Bus or LoRaWAN"
+      ]
     ]
   },
   {
     "id": "16",
     "folder": "16_campaign_16_gateway_outage",
-    "title": "When a Gateway Fails, Who Owns the Gap?",
-    "subject": "When a Gateway Fails, Who Owns the Gap?",
+    "title": "The Data Gap After a Gateway Reconnects",
+    "subject": "The Data Gap After a Gateway Reconnects",
     "status": "Scheduled",
     "statusClass": "status-scheduled",
     "onHold": false,
@@ -1130,8 +1136,8 @@
     "sentOn": null,
     "audience": "Facilities, BMS integrators, digital and billing teams",
     "focus": "Building connectivity",
-    "reviewNote": "When a gateway reconnects, is data completeness checked before the incident closes?",
-    "previewUrl": "https://cme-brevo-editorial-review.vercel.app/16_campaign_16_gateway_outage/",
+    "reviewNote": "Check the last valid reading, recovered readings and who owns the unresolved gap.",
+    "previewUrl": "https://cme-brevo-hub.vercel.app/gateway-data-gap/",
     "metrics": [
       [
         "Products",
@@ -1146,8 +1152,8 @@
   {
     "id": "08",
     "folder": "08_campaign_8_gas_shutoff_path",
-    "title": "The Gas Meter, the Reading and the Valve",
-    "subject": "The Gas Meter, the Reading and the Valve",
+    "title": "Gas Meter Readings and Valve Commands",
+    "subject": "Gas Meter Readings and Valve Commands",
     "status": "Scheduled",
     "statusClass": "status-scheduled",
     "onHold": false,
@@ -1159,8 +1165,8 @@
     "sentOn": null,
     "audience": "Asset owners, facilities and utility operations teams",
     "focus": "Gas pulse metering and relay control",
-    "reviewNote": "Can your team retrieve the last valid read and the authorization for a valve command?",
-    "previewUrl": "https://cme-brevo-editorial-review.vercel.app/08_campaign_8_gas_shutoff_path/",
+    "reviewNote": "Check the gas meter reading and the valve command separately. Pulse monitoring is not gas leak detection.",
+    "previewUrl": "https://cme-brevo-hub.vercel.app/gas-meter-records/",
     "metrics": [
       [
         "Products",
