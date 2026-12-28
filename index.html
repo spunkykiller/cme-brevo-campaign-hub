@@ -385,6 +385,9 @@
     .send-log th {color:#435e69; background:#e2eef2; font-size:12px;}
     .send-log td:first-child, .send-log td:last-child {white-space:nowrap;}
     .send-log td:last-child {color:var(--green); font-weight:700;}
+    .send-log td:nth-child(3), .send-log td:nth-child(4), .send-log th:nth-child(3), .send-log th:nth-child(4) {text-align:right; font-variant-numeric:tabular-nums;}
+    .send-log td small {display:block; color:#435e69; font-size:12px;}
+    .send-log .mobile-label {display:none;}
     .report-note {color:#435e69; font-size:13px; line-height:1.6; margin:10px 0 0;}
     .next-send {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px;}
     .next-send .campaign-card {min-height:0; box-shadow:none; border:0; padding:0;}
@@ -408,7 +411,9 @@
       .send-log tr {display:grid; grid-template-columns:1fr auto; gap:5px; padding:12px; border-bottom:1px solid var(--line);}
       .send-log td {border:0; padding:0;}
       .send-log td:nth-child(2) {grid-column:1/-1; grid-row:2;}
-      .send-log td:last-child {text-align:right;}
+      .send-log td:last-child {text-align:right; grid-row:1; grid-column:2;}
+      .send-log .mobile-label {display:inline; color:#435e69; font-size:12px;}
+      .send-log td:nth-child(3), .send-log td:nth-child(4) {text-align:left; margin-top:4px; font-size:13px;}
     }
   
   </style>
@@ -425,27 +430,28 @@
     <a href="#december-log">December log</a>
     <a href="#scheduled-sends">1 scheduled</a>
     <a href="#previous-sends">16 previous campaigns</a>
-    <span>Reported figures &middot; Updated 28 Dec 2026</span>
+    <span>Brevo checked 28 Dec 2026</span>
   </nav>
   <section class="section" id="december-log">
     <div class="section-head"><h2>December 2026 &middot; 5 emails sent</h2></div>
+    <p class="report-note" style="margin:0 0 14px">Latest send: 17 December. No further campaigns were sent through 28 December.</p>
     <div class="report-stats">
       <div class="stat"><span>Recipient entries</span><strong>20,218</strong><small>Across all five sends, not unique people</small></div>
-      <div class="stat"><span>Open rates</span><strong>18.0&ndash;25.9%</strong><small>Range across sends</small></div>
-      <div class="stat"><span>Clicker rates</span><strong>9.4&ndash;27.2%</strong><small>Range across sends</small></div>
-      <div class="stat"><span>Deliverability score</span><strong>60</strong><small class="decline">Down 5 points</small></div>
+      <div class="stat"><span>Reported open rates</span><strong>18.0&ndash;25.9%</strong><small>December report</small></div>
+      <div class="stat"><span>Reported clicker rates</span><strong>9.4&ndash;27.2%</strong><small>December report</small></div>
+      <div class="stat"><span>Reported deliverability</span><strong>60</strong><small class="decline">Down 5 points</small></div>
     </div>
     <table class="send-log" aria-label="December sends">
-      <thead><tr><th scope="col">Send date (Dubai)</th><th scope="col">Email subject</th><th scope="col">Status</th></tr></thead>
+      <thead><tr><th scope="col">Send date (Dubai)</th><th scope="col">Email subject</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Status</th></tr></thead>
       <tbody>
-        <tr><td>17 Dec 2026</td><td><a href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Gas Meter Readings and Valve Commands</a></td><td>Sent</td></tr>
-        <tr><td>15 Dec 2026</td><td><a href="https://cme-techknave-p4.vercel.app/?theme=light" target="_blank" rel="noreferrer">New: Techknave P4 for meters with pulse outputs</a></td><td>Sent</td></tr>
-        <tr><td>10 Dec 2026</td><td><a href="https://cme-brevo-hub.vercel.app/15_campaign_15_water_alert_closure/?theme=light" target="_blank" rel="noreferrer">A Water Alert Is Not a Closed Case</a></td><td>Sent</td></tr>
-        <tr><td>8 Dec 2026</td><td><a href="https://cme-brevo-hub.vercel.app/14_campaign_14_after_hours_load/?theme=light" target="_blank" rel="noreferrer">What Runs After the Building Empties?</a></td><td>Sent</td></tr>
-        <tr><td>1 Dec 2026</td><td><a href="https://cme-brevo-hub.vercel.app/13_campaign_13_silent_meter/?theme=light" target="_blank" rel="noreferrer">A Silent Meter Can Become a Billing Guess</a></td><td>Sent</td></tr>
+        <tr><td>17 Dec 2026<small>10:03 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Gas Meter Readings and Valve Commands</a></td><td><span class="mobile-label">Sent: </span>4,001</td><td><span class="mobile-label">Delivered: </span>3,877</td><td>Sent</td></tr>
+        <tr><td>15 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-techknave-p4.vercel.app/?theme=light" target="_blank" rel="noreferrer">New: Techknave P4 for meters with pulse outputs</a></td><td><span class="mobile-label">Sent: </span>4,007</td><td><span class="mobile-label">Delivered: </span>3,880</td><td>Sent</td></tr>
+        <tr><td>10 Dec 2026<small>10:04 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/15_campaign_15_water_alert_closure/?theme=light" target="_blank" rel="noreferrer">A Water Alert Is Not a Closed Case</a></td><td><span class="mobile-label">Sent: </span>4,060</td><td><span class="mobile-label">Delivered: </span>3,879</td><td>Sent</td></tr>
+        <tr><td>8 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/14_campaign_14_after_hours_load/?theme=light" target="_blank" rel="noreferrer">What Runs After the Building Empties?</a></td><td><span class="mobile-label">Sent: </span>4,069</td><td><span class="mobile-label">Delivered: </span>3,890</td><td>Sent</td></tr>
+        <tr><td>1 Dec 2026<small>10:06 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/13_campaign_13_silent_meter/?theme=light" target="_blank" rel="noreferrer">A Silent Meter Can Become a Billing Guess</a></td><td><span class="mobile-label">Sent: </span>4,081</td><td><span class="mobile-label">Delivered: </span>3,907</td><td>Sent</td></tr>
       </tbody>
     </table>
-    <p class="report-note">Brevo reports opens and clicks. These figures do not confirm human readership or enquiries.</p>
+    <p class="report-note">Send and delivery counts are from Brevo. The reported open and clicker rates do not confirm human readership or enquiries.</p>
   </section>
   <section class="section" id="scheduled-sends">
     <div class="section-head"><h2>Scheduled</h2></div>
@@ -476,9 +482,9 @@
         </div>
       </article>
       <aside>
-        <h3>Before 5 January</h3>
-        <p>Recheck the current suppression list against the Gateway audience before sending.</p>
-        <p>The 1 December exclusion error was documented and corrected for later sends.</p>
+        <h3>Audience checked 28 December</h3>
+        <p>3,992 unique eligible contacts. No excluded contacts or duplicates found. The 1 December exclusion error was corrected for later sends.</p>
+        <p>Recheck the audience before 5 January in case list membership changes.</p>
       </aside>
     </div>
   </section>
@@ -492,7 +498,7 @@
         </div>
         <h3>Gas Meter Readings and Valve Commands</h3>
         <p class="focus">Gas pulse metering and relay control</p>
-        <p class="sent-date">Sent 17 Dec 2026</p>
+        <p class="sent-date">Sent 17 Dec 2026, 10:03 AM GST (UTC+4)</p>
 
 
 
@@ -521,7 +527,7 @@
         </div>
         <h3>Techknave Pulse Module P4</h3>
         <p class="focus">Product launch for metering retrofits</p>
-        <p class="sent-date">Sent 15 Dec 2026</p>
+        <p class="sent-date">Sent 15 Dec 2026, 10:07 AM GST (UTC+4)</p>
 
 
 
@@ -550,7 +556,7 @@
         </div>
         <h3>A Water Alert Is Not a Closed Case</h3>
         <p class="focus">Water leak operations</p>
-        <p class="sent-date">Sent 10 Dec 2026, 10:04 am GST (UTC+4)</p>
+        <p class="sent-date">Sent 10 Dec 2026, 10:04 AM GST (UTC+4)</p>
 
 
 
@@ -579,7 +585,7 @@
         </div>
         <h3>What Runs After the Building Empties?</h3>
         <p class="focus">Energy management</p>
-        <p class="sent-date">Sent 8 Dec 2026, 10:07 am GST (UTC+4)</p>
+        <p class="sent-date">Sent 8 Dec 2026, 10:07 AM GST (UTC+4)</p>
 
 
 
@@ -608,7 +614,7 @@
         </div>
         <h3>A Silent Meter Can Become a Billing Guess</h3>
         <p class="focus">Meter data management</p>
-        <p class="sent-date">Sent 1 Dec 2026, 10:06 am GST (UTC+4)</p>
+        <p class="sent-date">Sent 1 Dec 2026, 10:06 AM GST (UTC+4)</p>
 
 
 
@@ -1064,7 +1070,7 @@
     "scheduledSort": null,
     "plannedSendAt": null,
     "plannedSort": null,
-    "sentOn": "1 Dec 2026, 10:06 am GST (UTC+4)",
+    "sentOn": "1 Dec 2026, 10:06 AM GST (UTC+4)",
     "audience": "Asset owners, FM, billing operations and meter-data teams",
     "focus": "Meter data management",
     "reviewNote": "How many days can a meter stay silent before someone owns the exception?",
@@ -1078,7 +1084,8 @@
         "Audience",
         "Asset owners, FM, billing operations and meter-data teams"
       ]
-    ]
+    ],
+    "sentTime": "10:06"
   },
   {
     "id": "14",
@@ -1093,7 +1100,7 @@
     "scheduledSort": null,
     "plannedSendAt": null,
     "plannedSort": null,
-    "sentOn": "8 Dec 2026, 10:07 am GST (UTC+4)",
+    "sentOn": "8 Dec 2026, 10:07 AM GST (UTC+4)",
     "audience": "Asset owners, CFOs, energy managers and facilities teams",
     "focus": "Energy management",
     "reviewNote": "Pick one building. Which load remains after hours, and who can explain it?",
@@ -1107,7 +1114,8 @@
         "Audience",
         "Asset owners, CFOs, energy managers and facilities teams"
       ]
-    ]
+    ],
+    "sentTime": "10:07"
   },
   {
     "id": "15",
@@ -1122,7 +1130,7 @@
     "scheduledSort": null,
     "plannedSendAt": null,
     "plannedSort": null,
-    "sentOn": "10 Dec 2026, 10:04 am GST (UTC+4)",
+    "sentOn": "10 Dec 2026, 10:04 AM GST (UTC+4)",
     "audience": "Property owners, FM teams and water operations",
     "focus": "Water leak operations",
     "reviewNote": "Can the team show the reading after repair, not just the repair note?",
@@ -1136,7 +1144,8 @@
         "Audience",
         "Property owners, FM teams and water operations"
       ]
-    ]
+    ],
+    "sentTime": "10:04"
   },
   {
     "id": "17",
@@ -1151,7 +1160,7 @@
     "scheduledSort": null,
     "plannedSendAt": null,
     "plannedSort": null,
-    "sentOn": "15 Dec 2026",
+    "sentOn": "15 Dec 2026, 10:07 AM GST (UTC+4)",
     "audience": "Facilities, utility operations, metering and integration teams",
     "focus": "Product launch for metering retrofits",
     "reviewNote": "Check the meter output and network before choosing a Techknave P4 model. The email links to a shareable selection guide.",
@@ -1165,7 +1174,8 @@
         "Variants",
         "Wired M-Bus, wireless M-Bus or LoRaWAN"
       ]
-    ]
+    ],
+    "sentTime": "10:07"
   },
   {
     "id": "16",
@@ -1209,7 +1219,7 @@
     "scheduledSort": null,
     "plannedSendAt": null,
     "plannedSort": null,
-    "sentOn": "17 Dec 2026",
+    "sentOn": "17 Dec 2026, 10:03 AM GST (UTC+4)",
     "audience": "Asset owners, facilities and utility operations teams",
     "focus": "Gas pulse metering and relay control",
     "reviewNote": "Check the gas meter reading and the valve command separately. Pulse monitoring is not gas leak detection.",
@@ -1223,7 +1233,8 @@
         "Audience",
         "Asset owners, facilities and utility operations teams"
       ]
-    ]
+    ],
+    "sentTime": "10:03"
   },
   {
     "id": "01",
