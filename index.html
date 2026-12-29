@@ -389,17 +389,38 @@
     .send-log td small {display:block; color:#435e69; font-size:12px;}
     .send-log .mobile-label {display:none;}
     .report-note {color:#435e69; font-size:13px; line-height:1.6; margin:10px 0 0;}
-    .next-send {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px;}
-    .next-send .campaign-card {min-height:0; box-shadow:none; border:0; padding:0;}
-    .next-send .focus, .next-send .metrics {display:none;}
-    .next-send .actions {margin-top:8px;}
-    .next-send aside {border-left:1px solid var(--line); padding:6px 0 6px 20px; align-self:center; line-height:1.6; font-size:14px;}
-    .next-send aside h3 {margin:0; font-size:16px;}
-    .next-send aside p {margin:8px 0 0; color:#435e69;}
+    .send-queue {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+    .send-queue .campaign-card {min-height:0;}
+    .send-queue .actions {grid-template-columns:1.25fr 1.25fr 1fr; margin-top:auto;}
+    .send-queue .button.primary {grid-column:auto;}
+    .queue-info {display:grid; grid-template-columns:128px 1fr; align-items:center; gap:18px; margin-bottom:18px;}
+    .queue-info img {display:block; width:100%; height:96px; object-fit:cover; border-radius:5px;}
+    .queue-info time {display:block; color:#075b76; margin:7px 0 4px; font-size:14px; font-weight:700;}
+    .queue-info p {margin:0; font-size:13px; line-height:1.6; color:#435e69;}
+    .credit-summary {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; background:var(--panel); border-block:1px solid var(--line);}
+    .credit-summary div {padding:14px 18px; border-left:1px solid var(--line);}
+    .credit-summary div:first-child {border:0;}
+    .credit-summary dt {font-size:12px; font-weight:700; color:#435e69;}
+    .credit-summary dd {margin:5px 0 0; font-weight:800; font-size:22px; font-variant-numeric:tabular-nums;}
+    .credit-summary div:nth-child(3) dd {color:#954a19;}
+    @media(max-width:980px) {
+      .send-queue {grid-template-columns:1fr;}
+      .credit-summary {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .credit-summary div:nth-child(odd) {border-left:0;}
+      .credit-summary div:nth-child(n+3) {border-top:1px solid var(--line);}
+    }
+    @media(max-width:520px) {
+      .queue-info {grid-template-columns:82px 1fr; gap:12px; align-items:start;}
+      .queue-info img {height:82px;}
+      .queue-info h3 {font-size:16px;}
+      .queue-info time, .queue-info p {font-size:12px; line-height:1.5;}
+      .send-queue .actions {grid-template-columns:1fr 1fr;}
+      .send-queue .actions button {grid-column:1/-1;}
+      .credit-summary div {padding:12px 10px;}
+      .credit-summary dd {font-size:18px;}
+    }
     @media(max-width:820px) {
       .report-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
-      .next-send {grid-template-columns:1fr;}
-      .next-send aside {border-left:0; border-top:1px solid var(--line); padding:16px 0 0;}
     }
     @media(max-width:640px) {
       .summary-bar {padding:0 14px; gap:12px 16px;}
@@ -427,14 +448,67 @@
   </header>
 
   <nav class="summary-bar" aria-label="Campaign sections">
+    <a href="#scheduled-sends">2 scheduled</a>
+    <a href="#email-credits">Email credits</a>
     <a href="#december-log">December log</a>
-    <a href="#scheduled-sends">1 scheduled</a>
     <a href="#previous-sends">16 previous campaigns</a>
-    <span>Brevo checked 28 Dec 2026</span>
+    <span>Brevo checked 29 Dec 2026 &middot; Dubai time (UTC+4)</span>
   </nav>
+  <section class="section" id="scheduled-sends">
+    <div class="section-head"><h2>Scheduled</h2></div>
+    <div class="send-queue">
+      <article class="campaign-card" id="campaign-18">
+        <div class="card-head">
+          <span class="card-id">Campaign 18 &middot; Option D</span>
+          <span class="status-pill status-scheduled">Scheduled</span>
+        </div>
+        <div class="queue-info">
+          <a href="./seasons-greetings/?theme=light" aria-label="View the final greeting"><img src="./seasons-greetings/assets/paper-and-gold.jpg" alt="Gold lettering over the paper-cut Dubai skyline"></a>
+          <div>
+            <h3>Season’s Greetings from ConnectME</h3>
+            <time datetime="2026-12-30T10:00:00+04:00">30 Dec 2026, 10:00 AM Dubai</time>
+            <p><strong>3,863 recipients</strong> &middot; Fixed list</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="./seasons-greetings/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="./seasons-greetings/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="18_campaign_18_seasons_greetings">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-16">
+        <div class="card-head">
+          <span class="card-id">Campaign 16</span>
+          <span class="status-pill status-scheduled">Scheduled</span>
+        </div>
+        <div class="queue-info">
+          <a href="./gateway-data-gap/?theme=light" aria-label="View the gateway email"><img src="./gateway-data-gap/hero-gateway.jpg" alt="Engineer checking a metering gateway"></a>
+          <div>
+            <h3>The Data Gap After a Gateway Reconnects</h3>
+            <time datetime="2027-01-05T10:00:00+04:00">5 Jan 2027, 10:00 AM Dubai</time>
+            <p><strong>3,992 eligible</strong> &middot; Current list</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="./gateway-data-gap/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="./gateway-data-gap/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="16_campaign_16_gateway_outage">Notes</button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="email-credits">
+    <div class="section-head"><h2>Email credits</h2></div>
+    <dl class="credit-summary">
+      <div><dt>Brevo balance</dt><dd>3,863</dd></div>
+      <div><dt>Planned for Option D</dt><dd>3,863</dd></div>
+      <div><dt>Projected after send</dt><dd>0</dd></div>
+      <div><dt>Expected renewal</dt><dd>3 Jan 2027</dd></div>
+    </dl>
+    <p class="report-note">Option D uses the full remaining balance. Credits are expected to renew around 7:00 PM Dubai time on 3 January. Resume sending once Brevo confirms the new balance.</p>
+  </section>
   <section class="section" id="december-log">
     <div class="section-head"><h2>December 2026 &middot; 5 emails sent</h2></div>
-    <p class="report-note" style="margin:0 0 14px">Latest send: 17 December. No further campaigns were sent through 28 December.</p>
     <div class="report-stats">
       <div class="stat"><span>Recipient entries</span><strong>20,218</strong><small>Across all five sends, not unique people</small></div>
       <div class="stat"><span>Reported open rates</span><strong>18.0&ndash;25.9%</strong><small>December report</small></div>
@@ -452,41 +526,6 @@
       </tbody>
     </table>
     <p class="report-note">Send and delivery counts are from Brevo. The reported open and clicker rates do not confirm human readership or enquiries.</p>
-  </section>
-  <section class="section" id="scheduled-sends">
-    <div class="section-head"><h2>Scheduled</h2></div>
-    <div class="next-send">
-      <article class="campaign-card">
-        <div class="card-head">
-          <span class="card-id">Campaign 16</span>
-          <span class="status-pill status-scheduled">Scheduled</span>
-        </div>
-        <h3>The Data Gap After a Gateway Reconnects</h3>
-        <p class="focus">Building connectivity</p>
-        <p class="send-date">Scheduled 5 Jan 2027, 10:00 AM GST (UTC+4)</p>
-        <div class="metrics" style="--metric-count: 2">
-            <div class="metric">
-              <span>Products</span>
-              <strong>M-Bus, Modbus and LoRaWAN gateways; AMR integration</strong>
-            </div>
-            <div class="metric">
-              <span>Audience</span>
-              <strong>Facilities, BMS integrators, digital and billing teams</strong>
-            </div>
-        </div>
-        <div class="actions">
-          <a class="button primary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
-          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
-          <button class="button secondary" type="button" data-modal="16_campaign_16_gateway_outage">Notes</button>
-          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/gateway-data-gap/?theme=light" target="_blank" rel="noreferrer">Public link</a>
-        </div>
-      </article>
-      <aside>
-        <h3>Audience checked 28 December</h3>
-        <p>3,992 unique eligible contacts. No excluded contacts or duplicates found. The 1 December exclusion error was corrected for later sends.</p>
-        <p>Recheck the audience before 5 January in case list membership changes.</p>
-      </aside>
-    </div>
   </section>
   <section class="section" id="previous-sends">
     <div class="section-head"><h2>Previous Sends</h2></div>
@@ -1000,6 +1039,36 @@
   <script>
     const campaignData = [
   {
+    "id": "18",
+    "folder": "18_campaign_18_seasons_greetings",
+    "title": "Season’s Greetings from ConnectME",
+    "subject": "Season’s Greetings from ConnectME",
+    "status": "Scheduled",
+    "statusClass": "status-scheduled",
+    "brevoId": 56,
+    "sendAt": "30 Dec 2026, 10:00 AM Dubai (UTC+4)",
+    "scheduledSort": "2026-12-30T10:00:00.000+04:00",
+    "recipientCount": 3863,
+    "audience": "3,863 recipients on Brevo list 30",
+    "focus": "Seasonal greeting, final Option D",
+    "reviewNote": "Selected from 3,992 eligible contacts using past engagement and delivery history. The other 129 remain on the master list but are not included in this send.",
+    "previewUrl": "https://cme-brevo-hub.vercel.app/seasons-greetings/",
+    "metrics": [
+      [
+        "Recipients",
+        "3,863"
+      ],
+      [
+        "Credits planned",
+        "3,863"
+      ],
+      [
+        "Design",
+        "Option D"
+      ]
+    ]
+  },
+  {
     "id": "10",
     "folder": "10_campaign_10_iaq_alarm_ownership",
     "title": "Who Acts on an Indoor Air Alert?",
@@ -1193,7 +1262,8 @@
     "sentOn": null,
     "audience": "Facilities, BMS integrators, digital and billing teams",
     "focus": "Building connectivity",
-    "reviewNote": "Check the last valid reading, recovered readings and who owns the unresolved gap.",
+    "eligibleCount": 3992,
+    "reviewNote": "3,992 eligible contacts on the ConnectMe List as of 29 December. The final audience may change with subscriptions and exclusions before the January send.",
     "previewUrl": "https://cme-brevo-hub.vercel.app/gateway-data-gap/",
     "metrics": [
       [
