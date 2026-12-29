@@ -437,6 +437,31 @@
       .send-log td:nth-child(3), .send-log td:nth-child(4) {text-align:left; margin-top:4px; font-size:13px;}
     }
   
+    .briefings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .briefings .campaign-card{min-height:0;scroll-margin-top:16px}
+    .briefings .card-id{color:#435e69;line-height:1.5}
+    .briefings .actions{margin-top:auto;grid-template-columns:1.2fr 1.2fr 1fr}
+    .briefings .button.primary{grid-column:auto}
+    .briefings .button{min-height:42px}
+    .briefings .queue-info p{margin-top:6px}
+    .briefings .product img{object-fit:contain}
+    .briefings .duo{display:flex;flex-direction:column;align-items:center}
+    .briefings .duo img{height:60px;max-width:100%}
+    .briefings .queue-info a{display:block}
+    .briefings .queue-info a.duo{display:flex}
+    .briefings article:target{outline:2px solid var(--accent);outline-offset:3px}
+    #reviewModal .button.primary{grid-column:auto}
+    #reviewModal .modal-metric strong{overflow-wrap:anywhere}
+    @media(max-width:980px){.briefings{grid-template-columns:1fr}}
+    @media(max-width:540px){
+      .briefings .actions{grid-template-columns:1fr 1fr}
+      .briefings .actions button{grid-column:1/-1}
+      .briefings .queue-info{grid-template-columns:84px minmax(0,1fr);gap:12px}
+      .briefings .queue-info h3{font-size:16px}
+      .briefings .card-id{font-size:11px}
+      .briefings .queue-info p{font-size:13px}
+      .briefings .button{min-height:44px}
+    }
   </style>
 </head>
 <body>
@@ -449,6 +474,7 @@
 
   <nav class="summary-bar" aria-label="Campaign sections">
     <a href="#scheduled-sends">2 scheduled</a>
+    <a href="#awaiting-approval">8 awaiting approval</a>
     <a href="#email-credits">Email credits</a>
     <a href="#december-log">December log</a>
     <a href="#previous-sends">16 previous campaigns</a>
@@ -526,6 +552,107 @@
       </tbody>
     </table>
     <p class="report-note">Send and delivery counts are from Brevo. The reported open and clicker rates do not confirm human readership or enquiries.</p>
+  </section>
+  <section class="section" id="awaiting-approval" aria-labelledby="approval-heading">
+    <div class="section-head"><h2 id="approval-heading">Awaiting approval</h2></div>
+    <div class="briefings">
+      <article class="campaign-card" id="campaign-19">
+        <div class="card-head"><span class="card-id">19 &middot; Tenant billing</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="scene" href="https://cme-brevo-hub.vercel.app/briefings/19/?theme=light" aria-label="Preview campaign 19"><img src="/briefings/assets/19.jpg" alt="An apartment key on a desk beside a handover form."></a>
+          <div><h3>Who pays for water between tenancies?</h3><p>Two dated readings help separate a vacant period from the next tenant’s bill.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/19/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/19/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="19_tenant_handover">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-20">
+        <div class="card-head"><span class="card-id">20 &middot; Water metering</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="product" href="https://cme-brevo-hub.vercel.app/briefings/20/?theme=light" aria-label="Preview campaign 20"><img src="/briefings/assets/20.jpg" alt="UFLO U40 Compact ultrasonic water meter with the display cover open."></a>
+          <div><h3>Will the new water meter fit?</h3><p>The pipe size alone leaves two important questions unanswered on a replacement order.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/20/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/20/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="20_water_meter_fit">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-21">
+        <div class="card-head"><span class="card-id">21 &middot; Chilled water</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="product" href="https://cme-brevo-hub.vercel.app/briefings/21/?theme=light" aria-label="Preview campaign 21"><img src="/briefings/assets/21.jpg" alt="UFLO U50 Compact thermal energy meter with a temperature probe."></a>
+          <div><h3>Twice the flow, the same cooling?</h3><p>A supply and return temperature check can explain an unexpected pump trend.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/21/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/21/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="21_cooling_load">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-22">
+        <div class="card-head"><span class="card-id">22 &middot; M-Bus integration</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="scene" href="https://cme-brevo-hub.vercel.app/briefings/22/?theme=light" aria-label="Preview campaign 22"><img src="/briefings/assets/22.jpg" alt="VIA Riyadh Mall, where ConnectME integrated M-Bus metering data."></a>
+          <div><h3>Which meter is at M-Bus address 17?</h3><p>Match one physical label to a live reading before accepting the meter list.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/22/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/22/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="22_mbus_handover">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-23">
+        <div class="card-head"><span class="card-id">23 &middot; Electricity metering</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="product" href="https://cme-brevo-hub.vercel.app/briefings/23/?theme=light" aria-label="Preview campaign 23"><img src="/briefings/assets/23.jpg" alt="An NMID33 electricity meter, shown as a product example."></a>
+          <div><h3>14 kWh on site, 140 kWh online?</h3><p>Compare one electricity register over the same hour before approving a tenant charge.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/23/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/23/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="23_electricity_scale">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-24">
+        <div class="card-head"><span class="card-id">24 &middot; Wireless metering</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="product" href="https://cme-brevo-hub.vercel.app/briefings/24/?theme=light" aria-label="Preview campaign 24"><img src="/briefings/assets/24.jpg" alt="Kerlink Wirnet iFemtoCell indoor LoRaWAN gateway."></a>
+          <div><h3>Can LoRaWAN reach the basement meter?</h3><p>A corridor demonstration can miss the conditions a basement meter faces every day.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/24/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/24/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="24_lorawan_coverage">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-25">
+        <div class="card-head"><span class="card-id">25 &middot; Meter data</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="scene" href="https://cme-brevo-hub.vercel.app/briefings/25/?theme=light" aria-label="Preview campaign 25"><img src="/briefings/assets/25.jpg" alt="Illustration of a technician checking equipment against a digital meter list."></a>
+          <div><h3>What was the new meter’s opening reading?</h3><p>One missing entry on a job sheet can change the month’s water total.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/25/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/25/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="25_meter_change">Notes</button>
+        </div>
+      </article>
+      <article class="campaign-card" id="campaign-26">
+        <div class="card-head"><span class="card-id">26 &middot; Water leak detection</span><span class="status-pill status-review">Draft</span></div>
+        <div class="queue-info">
+          <a class="product duo" href="https://cme-brevo-hub.vercel.app/briefings/26/?theme=light" aria-label="Preview campaign 26"><img src="/briefings/assets/26.jpg" alt="Uconnect single-point leak sensor with a small wired probe."><img src="/briefings/assets/26b.jpg" alt="Uconnect zone leak sensor with yellow sensing cable."></a>
+          <div><h3>Water leak sensors: probe or cable?</h3><p>Follow the likely water path before choosing a sensor for a plant room.</p></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://cme-brevo-hub.vercel.app/briefings/26/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="https://cme-brevo-hub.vercel.app/briefings/26/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="26_leak_sensor">Notes</button>
+        </div>
+      </article>
+    </div>
   </section>
   <section class="section" id="previous-sends">
     <div class="section-head"><h2>Previous Sends</h2></div>
@@ -1038,6 +1165,222 @@
 
   <script>
     const campaignData = [
+{
+  "id": "19",
+  "folder": "19_tenant_handover",
+  "title": "The water bill between two tenants",
+  "subject": "Who pays for water between tenancies?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/19/",
+  "brevoId": "57",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Owners, property managers and billing teams",
+  "focus": "At each handover, record the time, meter serial number and reading on the unit’s inspection form. Check the lease and approved billing rules before assigning those 7 m³.",
+  "metrics": [
+    [
+      "Product",
+      "Tenant utility billing"
+    ],
+    [
+      "Primary action",
+      "View the month-end checklist"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: Two dated readings help separate a vacant period from the next tenant’s bill."
+},
+{
+  "id": "20",
+  "folder": "20_water_meter_fit",
+  "title": "Will the replacement fit the pipework?",
+  "subject": "Will the new water meter fit?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/20/",
+  "brevoId": "58",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "MEP consultants, procurement teams and installers",
+  "focus": "Compare the available space with L2, the distance between the meter’s threaded ends. Check the fittings and clearance for the display cover separately.",
+  "metrics": [
+    [
+      "Product",
+      "UFLO U40 Compact"
+    ],
+    [
+      "Primary action",
+      "View the U40 Compact"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: The pipe size alone leaves two important questions unanswered on a replacement order."
+},
+{
+  "id": "21",
+  "folder": "21_cooling_load",
+  "title": "Did the extra flow deliver more cooling?",
+  "subject": "Twice the flow, the same cooling?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/21/",
+  "brevoId": "59",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Hotel chief engineers, energy managers and asset owners",
+  "focus": "In this example the flow doubles while the temperature difference halves. With unchanged water properties, the cooling rate stays the same.",
+  "metrics": [
+    [
+      "Product",
+      "UFLO U50 Compact BTU meter"
+    ],
+    [
+      "Primary action",
+      "See how cooling is metered"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: A supply and return temperature check can explain an unexpected pump trend."
+},
+{
+  "id": "22",
+  "folder": "22_mbus_handover",
+  "title": "Which shop does that meter serve?",
+  "subject": "Which meter is at M-Bus address 17?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/22/",
+  "brevoId": "60",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "System integrators, commissioning engineers and FM teams",
+  "focus": "At VIA Riyadh Mall, ConnectME integrated data from 150 nodes. At your handover, ask the integrator to trace a reading to a shop of your choice.",
+  "metrics": [
+    [
+      "Product",
+      "M-Bus Reader for Windows"
+    ],
+    [
+      "Primary action",
+      "View M-Bus Reader for Windows"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: Match one physical label to a live reading before accepting the meter list."
+},
+{
+  "id": "23",
+  "folder": "23_electricity_scale",
+  "title": "One circuit, two electricity totals",
+  "subject": "14 kWh on site, 140 kWh online?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/23/",
+  "brevoId": "61",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Commercial managers, electrical engineers and billing teams",
+  "focus": "Match the circuit label, energy register and time stamps on both records. Then check whether both the meter and the portal apply the same conversion factor. A tenfold gap is a clue, not a diagnosis.",
+  "metrics": [
+    [
+      "Product",
+      "Electricity meter integration"
+    ],
+    [
+      "Primary action",
+      "Check electricity meter integration"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: Compare one electricity register over the same hour before approving a tenant charge."
+},
+{
+  "id": "24",
+  "folder": "24_lorawan_coverage",
+  "title": "Test the signal where the meter lives",
+  "subject": "Can LoRaWAN reach the basement meter?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/24/",
+  "brevoId": "62",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Developers, building operators and wireless integrators",
+  "focus": "Agree on an acceptable reporting gap before the trial. A single message proves the link worked once. A missed reporting window could still delay the monthly billing run.",
+  "metrics": [
+    [
+      "Product",
+      "Indoor LoRaWAN gateways"
+    ],
+    [
+      "Primary action",
+      "Review LoRaWAN site requirements"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: A corridor demonstration can miss the conditions a basement meter faces every day."
+},
+{
+  "id": "25",
+  "folder": "25_meter_change",
+  "title": "The first reading belongs on the job sheet",
+  "subject": "What was the new meter’s opening reading?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/25/",
+  "brevoId": "63",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Metering operators, finance and property management teams",
+  "focus": "Both meters served the same unit, one after the other. Their recorded use adds up to 25 m³, assuming no gap or overlap.",
+  "metrics": [
+    [
+      "Product",
+      "Meter data management"
+    ],
+    [
+      "Primary action",
+      "Review meter history checks"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: One missing entry on a job sheet can change the month’s water total."
+},
+{
+  "id": "26",
+  "folder": "26_leak_sensor",
+  "title": "One low point or a whole pipe run?",
+  "subject": "Water leak sensors: probe or cable?",
+  "previewUrl": "https://cme-brevo-hub.vercel.app/briefings/26/",
+  "brevoId": "64",
+  "status": "Brevo draft",
+  "statusClass": "status-review",
+  "audience": "Hotel engineering, facilities and MEP design teams",
+  "focus": "Walk the route with maintenance before specifying a cable length. A slope, tray edge or drain can divert water away from the sensor.",
+  "metrics": [
+    [
+      "Product",
+      "Uconnect point and zone leak sensors"
+    ],
+    [
+      "Primary action",
+      "Compare leak detection options"
+    ],
+    [
+      "Recipients",
+      "None selected"
+    ]
+  ],
+  "reviewNote": "Inbox preview: Follow the likely water path before choosing a sensor for a plant room."
+},
   {
     "id": "18",
     "folder": "18_campaign_18_seasons_greetings",
