@@ -462,6 +462,34 @@
       .briefings .queue-info p{font-size:13px}
       .briefings .button{min-height:44px}
     }
+
+    .send-queue:has(> :only-child) {grid-template-columns:minmax(0,1fr);}
+    .send-queue > :only-child {grid-column:1/-1;}
+    .credit-summary div:first-child dd {color:#954a19;}
+    .credit-summary div:nth-child(3) dd {color:var(--ink);}
+    .delivery-note {margin:12px 0 0; padding:12px 16px; border-left:3px solid var(--accent); color:#243e4b; background:#fff; font-size:14px; line-height:1.65;}
+    .delivery-note a {font-weight:700;color:#075b76;text-underline-offset:3px;}
+    .delivery-note strong {color:var(--ink);}
+    .delivery-note small {display:block; color:#435e69; margin-top:3px; font-size:13px;}
+    #campaign-18 {scroll-margin-block:16px;}
+    #campaign-18 .card-id {color:#435e69;}
+    #campaign-18 .metrics {grid-template-columns:repeat(2,minmax(0,1fr));}
+    #campaign-18 .delivery-summary {font-size:13px;line-height:1.6;margin:6px 0 16px;color:#435e69;}
+    #campaign-18 .sent-date {margin-top:12px;}
+    .send-log tbody tr:first-child {background:#f3fbfd;}
+    .reference-grid .metric {overflow-wrap:anywhere;}
+    @media(min-width:981px) and (max-width:1140px) {
+      .reference-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    }
+    @media(min-width:981px) {
+      .send-queue > .campaign-card:only-child {display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:24px;align-items:center;}
+      .send-queue > :only-child .card-head {grid-column:1/-1;}
+      .send-queue > :only-child .queue-info, .send-queue > :only-child .actions {margin:0;}
+    }
+    @media(max-width:640px) {
+      .modal-grid:has(> :nth-child(9)) {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .modal-grid:has(> :nth-child(9)) .modal-metric:last-child {grid-column:1/-1;}
+    }
   </style>
 </head>
 <body>
@@ -473,35 +501,17 @@
   </header>
 
   <nav class="summary-bar" aria-label="Campaign sections">
-    <a href="#scheduled-sends">2 scheduled</a>
+    <a href="#scheduled-sends">1 scheduled</a>
     <a href="#awaiting-approval">8 awaiting approval</a>
     <a href="#email-credits">Email credits</a>
     <a href="#december-log">December log</a>
-    <a href="#previous-sends">16 previous campaigns</a>
-    <span>Brevo checked 29 Dec 2026 &middot; Dubai time (UTC+4)</span>
+    <a href="#previous-sends">17 previous campaigns</a>
+    <span>Brevo checked 30 Dec 2026, 11:01 Dubai (UTC+4)</span>
   </nav>
   <section class="section" id="scheduled-sends">
     <div class="section-head"><h2>Scheduled</h2></div>
     <div class="send-queue">
-      <article class="campaign-card" id="campaign-18">
-        <div class="card-head">
-          <span class="card-id">Campaign 18 &middot; Option D</span>
-          <span class="status-pill status-scheduled">Scheduled</span>
-        </div>
-        <div class="queue-info">
-          <a href="./seasons-greetings/?theme=light" aria-label="View the final greeting"><img src="./seasons-greetings/assets/paper-and-gold.jpg" alt="Gold lettering over the paper-cut Dubai skyline"></a>
-          <div>
-            <h3>Season’s Greetings from ConnectME</h3>
-            <time datetime="2026-12-30T10:00:00+04:00">30 Dec 2026, 10:00 AM Dubai</time>
-            <p><strong>3,863 recipients</strong> &middot; Fixed list</p>
-          </div>
-        </div>
-        <div class="actions">
-          <a class="button primary" href="./seasons-greetings/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
-          <a class="button secondary" href="./seasons-greetings/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
-          <button class="button secondary" type="button" data-modal="18_campaign_18_seasons_greetings">Notes</button>
-        </div>
-      </article>
+      
       <article class="campaign-card" id="campaign-16">
         <div class="card-head">
           <span class="card-id">Campaign 16</span>
@@ -512,7 +522,7 @@
           <div>
             <h3>The Data Gap After a Gateway Reconnects</h3>
             <time datetime="2027-01-05T10:00:00+04:00">5 Jan 2027, 10:00 AM Dubai</time>
-            <p><strong>3,992 eligible</strong> &middot; Current list</p>
+            <p><strong>3,984 eligible</strong> · Current list</p>
           </div>
         </div>
         <div class="actions">
@@ -526,32 +536,36 @@
   <section class="section" id="email-credits">
     <div class="section-head"><h2>Email credits</h2></div>
     <dl class="credit-summary">
-      <div><dt>Brevo balance</dt><dd>3,863</dd></div>
-      <div><dt>Planned for Option D</dt><dd>3,863</dd></div>
-      <div><dt>Projected after send</dt><dd>0</dd></div>
+      <div><dt>Brevo balance</dt><dd>0</dd></div>
+      <div><dt>Option D credits used</dt><dd>3,863</dd></div>
+      <div><dt>Sent since 3 Dec</dt><dd>20,000</dd></div>
       <div><dt>Expected renewal</dt><dd>3 Jan 2027</dd></div>
     </dl>
-    <p class="report-note">Option D uses the full remaining balance. Credits are expected to renew around 7:00 PM Dubai time on 3 January. Resume sending once Brevo confirms the new balance.</p>
+    <p class="report-note">Option D used the remaining credits. Confirm the renewed balance before the 5 January Gateway send.</p>
   </section>
   <section class="section" id="december-log">
-    <div class="section-head"><h2>December 2026 &middot; 5 emails sent</h2></div>
+    <div class="section-head"><h2>December 2026 · 6 emails sent</h2></div>
     <div class="report-stats">
-      <div class="stat"><span>Recipient entries</span><strong>20,218</strong><small>Across all five sends, not unique people</small></div>
-      <div class="stat"><span>Reported open rates</span><strong>18.0&ndash;25.9%</strong><small>December report</small></div>
-      <div class="stat"><span>Reported clicker rates</span><strong>9.4&ndash;27.2%</strong><small>December report</small></div>
-      <div class="stat"><span>Reported deliverability</span><strong>60</strong><small class="decline">Down 5 points</small></div>
+      <div class="stat"><span>Recipient entries</span><strong>24,081</strong><small>Six sends, not unique people</small></div>
+      <div class="stat"><span>Delivered</span><strong>23,102</strong><small>95.93% of sent entries</small></div>
+      <div class="stat"><span>Reported open rates</span><strong>18.0 to 26.0%</strong><small>First five sends, 1 to 17 Dec</small></div>
+      <div class="stat"><span>Unique click rates</span><strong>9.4 to 27.2%</strong><small>First five sends, 1 to 17 Dec</small></div>
     </div>
     <table class="send-log" aria-label="December sends">
       <thead><tr><th scope="col">Send date (Dubai)</th><th scope="col">Email subject</th><th scope="col">Sent</th><th scope="col">Delivered</th><th scope="col">Status</th></tr></thead>
-      <tbody>
-        <tr><td>17 Dec 2026<small>10:03 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Gas Meter Readings and Valve Commands</a></td><td><span class="mobile-label">Sent: </span>4,001</td><td><span class="mobile-label">Delivered: </span>3,877</td><td>Sent</td></tr>
-        <tr><td>15 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-techknave-p4.vercel.app/?theme=light" target="_blank" rel="noreferrer">New: Techknave P4 for meters with pulse outputs</a></td><td><span class="mobile-label">Sent: </span>4,007</td><td><span class="mobile-label">Delivered: </span>3,880</td><td>Sent</td></tr>
-        <tr><td>10 Dec 2026<small>10:04 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/15_campaign_15_water_alert_closure/?theme=light" target="_blank" rel="noreferrer">A Water Alert Is Not a Closed Case</a></td><td><span class="mobile-label">Sent: </span>4,060</td><td><span class="mobile-label">Delivered: </span>3,879</td><td>Sent</td></tr>
-        <tr><td>8 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/14_campaign_14_after_hours_load/?theme=light" target="_blank" rel="noreferrer">What Runs After the Building Empties?</a></td><td><span class="mobile-label">Sent: </span>4,069</td><td><span class="mobile-label">Delivered: </span>3,890</td><td>Sent</td></tr>
-        <tr><td>1 Dec 2026<small>10:06 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/13_campaign_13_silent_meter/?theme=light" target="_blank" rel="noreferrer">A Silent Meter Can Become a Billing Guess</a></td><td><span class="mobile-label">Sent: </span>4,081</td><td><span class="mobile-label">Delivered: </span>3,907</td><td>Sent</td></tr>
+      <tbody><tr><td>30 Dec 2026<small>10:01 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/seasons-greetings/?theme=light" target="_blank" rel="noreferrer">Season’s Greetings from ConnectME</a></td><td><span class="mobile-label">Sent: </span>3,863</td><td><span class="mobile-label">Delivered: </span>3,828</td><td>Sent</td></tr>
+        <tr><td>17 Dec 2026<small>10:03 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/gas-meter-records/?theme=light" target="_blank" rel="noreferrer">Gas Meter Readings and Valve Commands</a></td><td><span class="mobile-label">Sent: </span>4,001</td><td><span class="mobile-label">Delivered: </span>3,839</td><td>Sent</td></tr>
+        <tr><td>15 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-techknave-p4.vercel.app/?theme=light" target="_blank" rel="noreferrer">New: Techknave P4 for meters with pulse outputs</a></td><td><span class="mobile-label">Sent: </span>4,007</td><td><span class="mobile-label">Delivered: </span>3,847</td><td>Sent</td></tr>
+        <tr><td>10 Dec 2026<small>10:04 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/15_campaign_15_water_alert_closure/?theme=light" target="_blank" rel="noreferrer">A Water Alert Is Not a Closed Case</a></td><td><span class="mobile-label">Sent: </span>4,060</td><td><span class="mobile-label">Delivered: </span>3,854</td><td>Sent</td></tr>
+        <tr><td>8 Dec 2026<small>10:07 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/14_campaign_14_after_hours_load/?theme=light" target="_blank" rel="noreferrer">What Runs After the Building Empties?</a></td><td><span class="mobile-label">Sent: </span>4,069</td><td><span class="mobile-label">Delivered: </span>3,860</td><td>Sent</td></tr>
+        <tr><td>1 Dec 2026<small>10:06 AM</small></td><td><a href="https://cme-brevo-hub.vercel.app/13_campaign_13_silent_meter/?theme=light" target="_blank" rel="noreferrer">A Silent Meter Can Become a Billing Guess</a></td><td><span class="mobile-label">Sent: </span>4,081</td><td><span class="mobile-label">Delivered: </span>3,874</td><td>Sent</td></tr>
       </tbody>
     </table>
-    <p class="report-note">Send and delivery counts are from Brevo. The reported open and clicker rates do not confirm human readership or enquiries.</p>
+    <div class="delivery-note" id="greeting-results">
+      <strong><a href="#campaign-18">Option D</a> · preliminary at 11:01 Dubai</strong><br>
+      Sent once to all 3,863 intended contacts. 3,828 delivered (99.09%), 4 hard bounces, 25 soft bounces and 6 unresolved.
+      <small>331 reported unique opens (8.65%) · 239 trackable opens · 0 clickers · 4 unsubscribes · 0 complaints</small>
+    </div><p class="report-note">Delivery counts use Brevo’s campaign reports. Opens can include automated activity. The last recorded deliverability score was 60, down 5 points.</p>
   </section>
   <section class="section" id="awaiting-approval" aria-labelledby="approval-heading">
     <div class="section-head"><h2 id="approval-heading">Awaiting approval</h2></div>
@@ -657,6 +671,26 @@
   <section class="section" id="previous-sends">
     <div class="section-head"><h2>Previous Sends</h2></div>
     <div class="reference-grid">
+      <article class="campaign-card" id="campaign-18">
+        <div class="card-head">
+          <span class="card-id">Campaign 18 · Option D</span>
+          <span class="status-pill status-sent">Sent</span>
+        </div>
+        <h3>Season’s Greetings from ConnectME</h3>
+        <p class="sent-date">Sent 30 Dec 2026, 10:01 AM Dubai</p>
+        <p class="delivery-summary">Sent once to each intended contact. No matches on the exclusion lists.</p>
+        <div class="metrics">
+          <div class="metric"><span>Sent</span><strong>3,863</strong></div>
+          <div class="metric"><span>Delivered</span><strong>3,828</strong></div>
+          <div class="metric"><span>Bounced</span><strong>29</strong></div>
+          <div class="metric"><span>Unresolved</span><strong>6</strong></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="./seasons-greetings/?theme=light" target="_blank" rel="noreferrer">Light preview</a>
+          <a class="button secondary" href="./seasons-greetings/?theme=dark" target="_blank" rel="noreferrer">Dark preview</a>
+          <button class="button secondary" type="button" data-modal="18_campaign_18_seasons_greetings">Results</button>
+        <a class="button secondary" href="./seasons-greetings/?theme=light" target="_blank" rel="noreferrer">Public link</a></div>
+      </article>
       <article class="campaign-card">
         <div class="card-head">
           <span class="card-id">Campaign 08</span>
@@ -1386,30 +1420,71 @@
     "folder": "18_campaign_18_seasons_greetings",
     "title": "Season’s Greetings from ConnectME",
     "subject": "Season’s Greetings from ConnectME",
-    "status": "Scheduled",
-    "statusClass": "status-scheduled",
+    "status": "Sent",
+    "statusClass": "status-sent",
     "brevoId": 56,
-    "sendAt": "30 Dec 2026, 10:00 AM Dubai (UTC+4)",
-    "scheduledSort": "2026-12-30T10:00:00.000+04:00",
+    "sendAt": null,
+    "scheduledSort": null,
     "recipientCount": 3863,
-    "audience": "3,863 recipients on Brevo list 30",
+    "audience": "3,863 unique recipients on fixed list 30",
     "focus": "Seasonal greeting, final Option D",
-    "reviewNote": "Selected from 3,992 eligible contacts using past engagement and delivery history. The other 129 remain on the master list but are not included in this send.",
+    "reviewNote": "Preliminary at 30 Dec 2026, 11:01 Dubai. All 3,863 intended contacts matched, with no duplicates, omissions or sends to excluded addresses. The other 129 eligible contacts were outside the selected list. Brevo recorded 163 deferrals during delivery; this is not the number still outstanding. The recipient export and campaign totals agree on 3,828 deliveries. The separate list summary shows 3,833. Brevo reports 239 trackable opens. Open counts do not confirm readership.",
     "previewUrl": "https://cme-brevo-hub.vercel.app/seasons-greetings/",
     "metrics": [
       [
-        "Recipients",
+        "Sent",
         "3,863"
       ],
       [
-        "Credits planned",
-        "3,863"
+        "Delivered",
+        "3,828 (99.09%)"
       ],
       [
-        "Design",
-        "Option D"
+        "Unresolved",
+        "6"
+      ],
+      [
+        "Hard bounces",
+        "4"
+      ],
+      [
+        "Soft bounces",
+        "25"
+      ],
+      [
+        "Complaints",
+        "0"
+      ],
+      [
+        "Unique opens",
+        "331 (8.65%)"
+      ],
+      [
+        "Clickers",
+        "0"
+      ],
+      [
+        "Unsubscribes",
+        "4"
       ]
-    ]
+    ],
+    "onHold": false,
+    "sentOn": "30 Dec 2026, 10:01:43 AM Dubai (UTC+4)",
+    "sentTime": "10:01",
+    "sentDate": "2026-12-30T10:01:43.000+04:00",
+    "sent": 3863,
+    "delivered": 3828,
+    "hardBounces": 4,
+    "softBounces": 25,
+    "pending": 6,
+    "complaints": 0,
+    "unsubscriptions": 4,
+    "uniqueViews": 331,
+    "clickers": 0,
+    "trackableViews": 239,
+    "deferred": 163,
+    "opensRate": 8.65,
+    "checkedAt": "2026-12-30T07:01:42.651Z"
   },
   {
     "id": "10",
@@ -1605,8 +1680,8 @@
     "sentOn": null,
     "audience": "Facilities, BMS integrators, digital and billing teams",
     "focus": "Building connectivity",
-    "eligibleCount": 3992,
-    "reviewNote": "3,992 eligible contacts on the ConnectMe List as of 29 December. The final audience may change with subscriptions and exclusions before the January send.",
+    "eligibleCount": 3984,
+    "reviewNote": "3,984 eligible contacts on the ConnectMe List as of 30 Dec 2026, 11:01 Dubai. The final audience may change with subscriptions and exclusions before the January send.",
     "previewUrl": "https://cme-brevo-hub.vercel.app/gateway-data-gap/",
     "metrics": [
       [
